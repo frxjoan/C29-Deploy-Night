@@ -1,5 +1,15 @@
 FROM node:20-alpine
 
+WORKDIR /app
+COPY package.json ./
+
+RUN npm install
+COPY . .
+
+EXPOSE 3000
+
+CMD ["node", "server.js"]
+
 # CHECKPOINT 1 - API
 # L'image de base est imposee pour que tous les groupes travaillent dans le meme environnement.
 # A vous de construire la suite du Dockerfile.
