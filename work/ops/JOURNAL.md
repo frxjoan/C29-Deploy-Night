@@ -21,3 +21,17 @@ Pour chaque incident, ajoutez une entrée. N'inscrivez aucun mot de passe.
 | 02 | 15h54 | Conteneur nginx introuvable | `docker logs nginx` : No such container | Aucun conteneur nommé nginx | Création du conteneur frontend et utilisation de `docker logs frontend` | Nginx démarré à 15h55 |
 | 03 | 15h56 | Échec de la validation du frontend | `./check frontend` : [KO] | Fichiers assets copiés au mauvais endroit | Ajout de `COPY assets/ ./assets/` | [OK] à 16h09 |
 | 04 | 16h03 | Échec du build du frontend | assets not found | Mauvais chemin source dans COPY | Séparation des deux instructions COPY | [OK] à 16h09 |
+
+
+## Task 3 - Déployer Game Night
+
+| Incident | Début | Symptôme | Premier signal / commande | Hypothèse testée | Correction | Check / heure de rétablissement |
+|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |
+
+## Task 4 - Ghost Host
+
+| Incident | Début | Symptôme | Premier signal / commande | Hypothèse testée | Correction | Check / heure de rétablissement |
+|---|---|---|---|---|---|---|
+| 01 | 18h20 | API offline, DB & Cache Redis unknown. L’API ne parvient plus à joindre PostgreSQL. Les requêtes catalogue échouent. | `docker compose ps -a`: APi Exited (1), <br> `docker logs backend`: Database is not ready | Les autres services sont introuvables car l'API est indisponible. L'api s'appelé tous seul avec 127.0.0.1 dans le .env | remettre db dans le .env | [OK] à 17h50 |
+
