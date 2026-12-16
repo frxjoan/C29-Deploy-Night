@@ -15,6 +15,8 @@ Pour chaque incident, ajoutez une entrée. N'inscrivez aucun mot de passe.
 
 ## Task 2 - Containeriser le frontend
 
+| Incident | Début | Symptôme | Premier signal / commande | Hypothèse testée | Correction | Check / heure de rétablissement |
+|---|---|---|---|---|---|---|
 | 01 | 15h54 | Échec du build du frontend | RUN npm install : npm not found | npm absent de l'image Nginx et inutile pour un frontend statique | Suppression de `RUN npm install` | Build réussi à 15h54 |
 | 02 | 15h54 | Conteneur nginx introuvable | `docker logs nginx` : No such container | Aucun conteneur nommé nginx | Création du conteneur frontend et utilisation de `docker logs frontend` | Nginx démarré à 15h55 |
 | 03 | 15h56 | Échec de la validation du frontend | `./check frontend` : [KO] | Fichiers assets copiés au mauvais endroit | Ajout de `COPY assets/ ./assets/` | [OK] à 16h09 |
