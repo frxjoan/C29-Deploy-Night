@@ -1,5 +1,13 @@
 FROM nginx:1.27-alpine
 
+WORKDIR /usr/share/nginx/html/
+
+COPY index.html app.js styles.css ./
+COPY assets/ ./assets/
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+
 # CHECKPOINT 2 - FRONTEND
 # L'image de base est imposee pour que tous les groupes travaillent dans le meme environnement.
 # A vous de servir l'interface statique avec Nginx.
