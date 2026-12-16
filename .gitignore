@@ -1,0 +1,8 @@
+.env
+runtime/
+.incident-state/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.Dockerfile.preflight

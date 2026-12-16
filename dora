@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+if command -v python3 >/dev/null 2>&1; then exec python3 "$ROOT/private/tools/runner.py" dora "$@"; fi
+if command -v python >/dev/null 2>&1; then exec python "$ROOT/private/tools/runner.py" dora "$@"; fi
+printf 'Python 3.9+ requis.\n'; exit 1

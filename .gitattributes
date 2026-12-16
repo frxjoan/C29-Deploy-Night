@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+check text eol=lf
+incident text eol=lf
+dora text eol=lf
+*.cmd text eol=crlf
+Dockerfile text eol=lf
+*.jpg binary
